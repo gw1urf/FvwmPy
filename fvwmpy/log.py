@@ -25,5 +25,3 @@ def _getloggers(name):
     critical = logger.critical
     return logger, debug, info, warning, error, critical
 
-logging.basicConfig(stream=sys.stderr)
-

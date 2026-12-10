@@ -322,7 +322,6 @@ class fvwmpy:
 
         ( self.logger, self.debug, self.info,
           self.warn,   self.error, self.critical  ) = _getloggers(self.alias)
-        self.logger.setLevel(L_WARN)
 
         self.handlers     = { pack : [] for pack in packetnames }
         ### We have to do that because mask.setter assumes 
@@ -550,7 +549,7 @@ class fvwmpy:
             packs = self.packets.pick( picker = picker(mask = M_FOR_WINLIST),
                                        until  = picker(mask = M_END_WINDOWLIST),
                                        timeout = timeout )
-            self.info( "getwinlist: got {} winlist packets",
+            self.debug( "getwinlist: got {} winlist packets",
                        len(packs))
         finally:
             self.restore_masks()

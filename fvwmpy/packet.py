@@ -55,7 +55,6 @@ class packet(dict):
     """
     ( logger, debug, info,
       warn,   error, critical  ) = _getloggers("fvwmpy:packet")
-    logger.setLevel(L_WARN)
     
     ### standard formats for reading packet fields
     ### list of pairs (<name_of_field>, <format>)

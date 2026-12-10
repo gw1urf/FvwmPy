@@ -6,7 +6,6 @@ import fnmatch
 # from .constants import *
 # ( logger, debug, info,
   # warn,   error, critical  ) = _getloggers('fvwmpy:picker')
-# logger.setLevel(L_WARN)
 ################################################################################
 
 class picker:

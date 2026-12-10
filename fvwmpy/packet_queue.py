@@ -24,7 +24,6 @@ class _packet_queue:
         ( self.logger, self.debug, self.info,
           self.warn,   self.error, self.critical  ) = _getloggers(
               module.alias+':packetreader')
-        self.logger.setLevel(L_WARN)
         self._pipe            = module._fromfvwm
         self._queue           = list()
         self._nonempty        = threading.Event()
