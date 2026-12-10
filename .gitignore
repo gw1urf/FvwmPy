@@ -5,6 +5,7 @@
 **/#*#
 .#.gitignore
 fvwmpy.egg-info/
-pyproject.toml
 setup.cfg
 dist/
+uv.lock
+.python-version
