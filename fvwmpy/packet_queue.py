@@ -49,27 +49,28 @@ class _packet_queue:
     def _reader(self):
         while True:
             try:
-                p = packet(self._pipe)
-                self.debug("threaded_reader: got {} at {}",p.name,p.time)
-                ### for testing DON'T FORGET to remove!!!
-                if p.ptype == M_STRING and p.string == "exception":
-                    raise Exception
-                
-                self._lock.acquire()
-                self._queue.append(p)
-                ### Are we waiting for some special packet?
-                if self._spack_picker and self._spack_picker(p):
-                    ### Were waiting and packet arrived
-                    self.debug("threaded_reader: found special pack {}",p.name)
-                    self._spack = (len(self._queue)-1, p)
-                    self._spack_picker = None
-                    self._spack_found.set()
-                self._nonempty.set()
-            except PipeDesync as e:
-                self.error( "threaded_reader: {}",repr(e))
-                self.error( "threaded_reader: Resync the pipe. "+
-                            "Packet(s) may be lost.")
-                self._resync()
+                try:
+                    p = packet(self._pipe)
+                    self.debug("threaded_reader: got {} at {}",p.name,p.time)
+                    ### for testing DON'T FORGET to remove!!!
+                    if p.ptype == M_STRING and p.string == "exception":
+                        raise Exception
+
+                    self._lock.acquire()
+                    self._queue.append(p)
+                    ### Are we waiting for some special packet?
+                    if self._spack_picker and self._spack_picker(p):
+                        ### Were waiting and packet arrived
+                        self.debug("threaded_reader: found special pack {}",p.name)
+                        self._spack = (len(self._queue)-1, p)
+                        self._spack_picker = None
+                        self._spack_found.set()
+                    self._nonempty.set()
+                except PipeDesync as e:
+                    self.error( "threaded_reader: {}",repr(e))
+                    self.error( "threaded_reader: Resync the pipe. "+
+                                "Packet(s) may be lost.")
+                    self._resync()
             except BaseException as e:
                 ### We want to pass any exception to the main thread
                 ### but then there could be a delay in handling.
@@ -182,8 +183,9 @@ class _packet_queue:
 
     def _resync(self):
         """Seek the pipe to the start of the next packet"""
-        found = False
-        while not found:
+        # We only try 100 times (~5s) before quitting. Fvwm's
+        # KillModule closes the pipes and we need to catch that.
+        for _ in range(100):
             peek     = self._pipe.peek()
             position = peek.find(FVWM_PACK_START_b)
             if position == -1:
@@ -192,5 +194,5 @@ class _packet_queue:
                 time.sleep(0.05)
             else:
                 self._pipe.read(position)
-                found = True
-
+                return
+        raise EOFError("Failed to re-establish connection with fvwm")
