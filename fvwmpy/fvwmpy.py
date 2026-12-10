@@ -663,7 +663,7 @@ class fvwmpy:
                 "M_FOR_WINLIST or M_DESTROY_WINDOW" )
         if p.ptype == M_DESTROY_WINDOW:
             try:               del self.winlist[p.window]
-            except KeyError(): pass
+            except KeyError: pass
         else:
             if p.window not in self.winlist:
                 self.winlist[p.window] = _window()
