@@ -64,7 +64,7 @@ class picker:
     @classmethod
     def _picker_factory(cls, mask=None,**kwargs):
         def fcn(p):
-            debug("picker_fcn: working")
+            # debug("picker_fcn: working")
             if ( (mask is not None) and
                  (not p["ptype"] & mask) ):
                 # debug("Check {}=p['ptype'] ?= {}",
