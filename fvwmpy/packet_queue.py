@@ -33,7 +33,6 @@ class _packet_queue:
         self._spack_picker    = None
         self._spack           = None
         self._thread_exception = None
-        self._packet_picker   = None
         self._reader_thread   = threading.Thread( target = self._reader,
                                                   name   = "reader_thread",
                                                   daemon = True            )
